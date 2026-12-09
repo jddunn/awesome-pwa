@@ -5,9 +5,10 @@ on:
     branches: [master]
   pull_request:
 
-# A newer push to a pull request cancels its older run; a run on master always finishes.
+# A newer push to a pull request cancels its older run. Each master push gets its own
+# group (keyed by commit), so no master commit is skipped or replaced while another runs.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
